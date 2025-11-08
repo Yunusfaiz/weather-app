@@ -2,11 +2,12 @@ from django.shortcuts import render
 from django.contrib.auth.models import User
 from django.contrib import messages
 from django.http import HttpResponseRedirect
+from decouple import config
 import requests
 
 #Global variables 
-API_KEY = '75452fa455b14406af6185001250711'
-API_ENDPOINT = 'http://api.weatherapi.com/v1/current.json'
+API_KEY = config('API_KEY')
+API_ENDPOINT = config('API_ENDPOINT')
 
 
 # Create your views here.
