@@ -1,0 +1,23 @@
+{% extends 'weather_app/layout.html' %}
+{% block body %}
+
+    {% if message %}
+        {{ message }}
+    {% endif %}
+    <br>
+    <div class="container">
+        <h1>🌤️ Weather App</h1>
+        
+        <form action="{% url 'weather' %}" method="post" class="search-box">
+            {% csrf_token %}
+            <input 
+                type="text" 
+                id="location-input" 
+                name="location"
+                placeholder="Enter city name..."
+                required
+            >
+            <button type="submit" id="search-btn">Search</button>
+        </form>
+    </div>
+{% endblock %}

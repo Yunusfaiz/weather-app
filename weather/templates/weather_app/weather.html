@@ -1,0 +1,14 @@
+{% extends "weather_app/layout.html" %}
+
+{% block body %}
+    <div class="container">
+        <h1>🌤️ Weather App</h1>
+        
+        <div class="weather-display">
+            <div class="location-name" id="location-name">{{ location }}</div>
+            <div class="temperature" id="temperature">{{ temperature }}</div>
+
+            <a href="{% url 'index' %}" class="back-btn">Search Again</a>
+        </div>
+    </div>
+{% endblock %}
